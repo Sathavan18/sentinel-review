@@ -1,0 +1,35 @@
+name: CI
+
+# When: on every pull request, and on every push to main
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:                     # job name; Step 7 refers to it
+    runs-on: ubuntu-latest    # where: a fresh Linux machine each time
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip          # reuse downloads between runs (faster)
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+      - name: Type check
+        run: mypy app tests
+
+      - name: Test
+        run: pytest
