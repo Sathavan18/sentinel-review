@@ -2,6 +2,10 @@
 pythonpath = ["."]
 testpaths = ["tests"]
 
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
 [tool.ruff.lint]
 # E/F: errors, I: import order, B: likely bugs, UP: modern syntax, S: security
 select = ["E", "F", "I", "B", "UP", "S"]
