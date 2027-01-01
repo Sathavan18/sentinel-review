@@ -2,7 +2,6 @@ import hashlib
 import hmac
 import json
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -13,12 +12,6 @@ client = TestClient(app)
 
 def sign(body: bytes) -> str:
     return "sha256=" + hmac.new(SECRET.encode(), body, hashlib.sha256).hexdigest()
-
-
-@pytest.fixture(autouse=True)
-def webhook_secret(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Give every test a known secret, then remove it afterwards."""
-    monkeypatch.setenv("GITHUB_WEBHOOK_SECRET", SECRET)
 
 
 def post_event(body: bytes, signature: str | None) -> int:

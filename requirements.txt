@@ -1,1 +1,5 @@
 fastapi[standard]
+pydantic-settings
+httpx
+pyjwt[crypto]
+bandit
