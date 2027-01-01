@@ -1,10 +1,11 @@
 import hashlib
 import hmac
 import logging
-import os
 from typing import Annotated
 
 from fastapi import APIRouter, Header, HTTPException, Request
+
+from app.config import get_settings
 
 logger = logging.getLogger("sentinel.webhooks")
 router = APIRouter()
@@ -26,9 +27,7 @@ async def github_webhook(
     x_hub_signature_256: Annotated[str | None, Header()] = None,
     x_github_event: Annotated[str | None, Header()] = None,
 ) -> dict[str, str]:
-    secret = os.environ.get("GITHUB_WEBHOOK_SECRET")
-    if not secret:
-        raise HTTPException(status_code=500, detail="Webhook secret not configured")
+    secret = get_settings().github_webhook_secret.get_secret_value()
 
     # Check the signature on the raw bytes BEFORE parsing the JSON.
     body = await request.body()
